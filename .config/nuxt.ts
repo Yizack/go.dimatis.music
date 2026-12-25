@@ -29,6 +29,7 @@ export default defineNuxtConfig({
       },
       meta: [
         { name: "robots", content: "index, follow" },
+        { name: "description", content: "Explore Dimatis releases and find links to stream or download each track." },
         { name: "theme-color", content: "#151515" },
         { name: "application-name", content: SITE.name },
         { name: "msapplication-TileColor", content: "#151515" },
