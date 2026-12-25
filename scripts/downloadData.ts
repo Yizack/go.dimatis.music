@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { $fetch } from "ofetch";
-import { SITE } from "../app/utils/site";
+import { SITE } from "../app/utils/site.ts";
 
 const dataDir = fileURLToPath(new URL("./../app/assets/data", import.meta.url));
 

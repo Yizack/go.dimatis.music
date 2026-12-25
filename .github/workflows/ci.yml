@@ -29,15 +29,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
-      - run: corepack enable
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: lts/*
-          cache: pnpm
-
-      - name: 📦 Install dependencies
-        run: pnpm install
+          runtime: node@lts
+          cache: true
 
       - name: 🔎 Lint
         run: node --run lint:eslint && node --run lint:stylelint
@@ -46,15 +42,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
-      - run: corepack enable
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: lts/*
-          cache: pnpm
-
-      - name: 📦 Install dependencies
-        run: pnpm install
+          runtime: node@lts
+          cache: true
 
       # - name: 🧪 Run test suite
       # run: node --run test

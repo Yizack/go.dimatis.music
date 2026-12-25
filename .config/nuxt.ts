@@ -1,14 +1,23 @@
-import { SITE } from "../app/utils/site";
-import fanlinksData from "../app/assets/data/all.json";
+import { SITE } from "../app/utils/site.ts";
+import fanlinksData from "../app/assets/data/all.json" with { type: "json" };
 
 const fanlkinksRoutes = fanlinksData.map(fanlink => "/" + fanlink.id);
 
 export default defineNuxtConfig({
-  // future: { compatibilityVersion: 4 },
   modules: [
     "@nuxtjs/sitemap",
     "@nuxt/icon"
   ],
+
+  $production: {
+    nitro: {
+      preset: "cloudflare-module"
+    }
+  },
+
+  devtools: {
+    enabled: true
+  },
 
   app: {
     head: {
@@ -61,21 +70,13 @@ export default defineNuxtConfig({
     typedPages: true
   },
 
-  compatibilityDate: "2025-07-16",
+  compatibilityDate: "2026-12-25",
 
   nitro: {
-    preset: "cloudflare-module",
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: false,
       routes: ["/", "/sitemap.xml", ...fanlkinksRoutes]
-    },
-    cloudflare: {
-      pages: {
-        routes: {
-          exclude: ["/*.html", "/images/*", "/fonts/*"]
-        }
-      }
     }
   },
 
@@ -105,6 +106,7 @@ export default defineNuxtConfig({
 
   sitemap: {
     discoverImages: false,
+    zeroRuntime: true,
     defaults: { priority: 0.8 },
     urls: [
       { loc: "/", priority: 1 }

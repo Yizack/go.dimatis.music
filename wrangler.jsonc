@@ -1,9 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "go-dimatis-music",
-  "compatibility_date": "2025-08-25",
-  "main": ".output/server/index.mjs",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_date": "2026-12-25",
   "routes": [
     {
       "pattern": "go.dimatis.music",
@@ -11,7 +9,7 @@
     }
   ],
   "assets": {
-    "binding": "ASSETS",
-    "directory": ".output/public"
+    "directory": ".output/public",
+    "not_found_handling": "404-page"
   }
 }
